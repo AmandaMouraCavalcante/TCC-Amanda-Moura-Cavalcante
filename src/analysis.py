@@ -106,7 +106,6 @@ def export_heatmaps_figure(df: pd.DataFrame, output_path: str):
         )
         ax.set_title(f"Submercado: {sub}", fontsize=12, pad=10, weight="bold")
 
-    plt.suptitle("Matriz de Correlação de Spearman: Hidrologia vs. Preço (2021-2026)\n[Azul = Negativa (Inversa) | Vermelho = Positiva (Direta)]", fontsize=13, weight="bold", y=0.98)
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
@@ -121,7 +120,7 @@ def export_dual_axis_series(df: pd.DataFrame, output_path: str, submarket: str =
     fig, ax1 = plt.subplots(figsize=(14, 6))
 
     # Eixo 1: EAR (%)
-    color1 = "#1f77b4"
+    color1 = "#118dff"
     ax1.set_xlabel("Data de Referência", fontsize=11, labelpad=10)
     ax1.set_ylabel("Energia Armazenada - EAR (%)", color=color1, fontsize=11, weight="bold")
     line1 = ax1.plot(sub_df["data"], sub_df["ear_percentual"], color=color1, linewidth=1.8, label="EAR (% Reservatório)")
@@ -130,7 +129,7 @@ def export_dual_axis_series(df: pd.DataFrame, output_path: str, submarket: str =
 
     # Eixo 2: PLD Médio (R$/MWh)
     ax2 = ax1.twinx()
-    color2 = "#d62728"
+    color2 = "#12239e"
     ax2.set_ylabel("PLD Médio Diário (R$/MWh)", color=color2, fontsize=11, weight="bold")
     line2 = ax2.plot(sub_df["data"], sub_df["pld_medio"], color=color2, linewidth=1.2, alpha=0.85, label="PLD Médio Diário")
     ax2.tick_params(axis="y", labelcolor=color2)
@@ -141,7 +140,6 @@ def export_dual_axis_series(df: pd.DataFrame, output_path: str, submarket: str =
     ax1.legend(lines, labels, loc="upper right", frameon=True, facecolor="white", framealpha=0.9)
 
     sub_name = sub_df["nom_submercado"].iloc[0]
-    plt.title(f"Dinâmica Histórica de Armazenamento e Preço ({sub_name}) - 2021 a 2026", fontsize=13, weight="bold", pad=12)
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
@@ -195,7 +193,6 @@ def export_scatter_relationship(df: pd.DataFrame, output_path: str):
     handles, labels = axes[0, 0].get_legend_handles_labels()
     axes[0, 0].legend(handles, labels, title="Ano", loc="upper right", fontsize=8.5, title_fontsize=9, framealpha=0.9)
 
-    plt.suptitle("Dispersão EAR (%) vs. PLD Médio Diário por Submercado e Ano (2021 a 2026)\n[Destaca comportamento em 'L': 2021 (Crise no Teto) vs. 2022-2023 (Abundância no Piso)]", fontsize=13, weight="bold", y=0.99)
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
@@ -240,7 +237,6 @@ def export_scatter_ena_pld(df: pd.DataFrame, output_path: str):
     handles, labels = axes[0, 0].get_legend_handles_labels()
     axes[0, 0].legend(handles, labels, title="Ano", loc="upper right", fontsize=8.5, title_fontsize=9, framealpha=0.9)
 
-    plt.suptitle("Dispersão ENA (% MLT) vs. PLD Médio Diário por Submercado e Ano (2021 a 2026)", fontsize=13, weight="bold", y=0.99)
     plt.tight_layout()
     plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
