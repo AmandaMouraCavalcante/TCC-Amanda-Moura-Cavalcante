@@ -219,7 +219,7 @@ def validate_processed_data(df: pd.DataFrame, granularity: str = "daily") -> boo
 def build_submarket_dimension() -> pd.DataFrame:
     """Cria a tabela dimensão canônica de submercados para o modelo analítico."""
     submarkets = [
-        {"id_submercado": "SE/CO", "nom_submercado": "SUDESTE / CENTRO-OESTE", "regiao": "Centro-Sul"},
+        {"id_submercado": "SE/CO", "nom_submercado": "SUDESTE / CENTRO-OESTE", "regiao": "Sudeste/Centro-Oeste"},
         {"id_submercado": "S", "nom_submercado": "SUL", "regiao": "Sul"},
         {"id_submercado": "NE", "nom_submercado": "NORDESTE", "regiao": "Nordeste"},
         {"id_submercado": "N", "nom_submercado": "NORTE", "regiao": "Norte"}
